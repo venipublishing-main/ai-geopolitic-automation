@@ -1,0 +1,6 @@
+{
+  "schema": "ai-geopolitic.publisher.read-only-probe.v1",
+  "date_sast": "2026-11-30",
+  "purpose": "Diagnose Actions execution after schedule interruption; no publication",
+  "mode": "probe"
+}
