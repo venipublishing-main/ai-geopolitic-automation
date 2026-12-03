@@ -3,6 +3,6 @@
   "date_sast": "2026-12-03",
   "episode": "Ep165",
   "instagram_dispatched_utc": "2026-12-03T07:40:59.381666+02:00",
-  "phase": "INSTAGRAM_DISPATCHED",
+  "phase": "THREADS_CLAIMED_BEFORE_DISPATCH",
   "schema": "ai-geopolitic.publisher.automatic-dispatch-day.v1"
 }
