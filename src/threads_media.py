@@ -18,7 +18,7 @@ from pathlib import Path
 
 from PIL import Image, ImageOps, UnidentifiedImageError
 
-ARCHIVE_PARENT_ID = "1QcCh-qMHOH97ZWdTLULwNygibJcZRb4q"
+ARCHIVE_PARENT_ID = os.environ.get("AI_GEOPOLITIC_ARCHIVE_FOLDER_ID") or "1QcCh-qMHOH97ZWdTLULwNygibJcZRb4q"
 EXPECTED_HANDOFF_SCHEMA = "ai-geopolitic.publisher.production-handoff.v1"
 HANDOFF_COMPONENTS = {
     "rnd", "slide_design", "carousel_10", "carousel_caption",

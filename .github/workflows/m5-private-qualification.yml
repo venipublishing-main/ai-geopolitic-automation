@@ -1,0 +1,35 @@
+name: Private Drive publisher qualification
+on:
+  push:
+    branches: ['codex/m5-drive-qualification']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/codex/m5-drive-qualification'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: aig-m5-qualification
+    steps:
+      - name: Check out exact publisher revision
+        env:
+          REPO: ${{ github.repository }}
+          REV: ${{ github.sha }}
+        run: |
+          git init -q
+          git fetch --quiet --depth 1 "https://github.com/$REPO.git" "$REV"
+          git checkout --quiet --detach "$REV"
+          test "$(git rev-parse HEAD)" = "$REV"
+      - name: Install read-only transport and render dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq rclone ffmpeg
+          python -m pip install --quiet Pillow==11.3.0
+      - name: Private rehearsal without publishing or artifact upload
+        env:
+          M5_SETTINGS: ${{ secrets.AIG_M5_SETTINGS }}
+          M5_READER: ${{ secrets.AIG_M5_READER }}
+          BRIDGE_READER: ${{ secrets.RCLONE_DRIVE_TOKEN }}
+          OAUTH_CLIENT: ${{ secrets.RCLONE_DRIVE_CLIENT_ID }}
+          OAUTH_CLIENT_SECRET: ${{ secrets.RCLONE_DRIVE_CLIENT_SECRET }}
+        run: python -m src.m5_hosted

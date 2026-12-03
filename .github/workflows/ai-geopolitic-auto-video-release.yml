@@ -47,6 +47,9 @@ concurrency:
   group: ai-geopolitic-auto-video-release-controller
   cancel-in-progress: false
 
+env:
+  AI_GEOPOLITIC_ARCHIVE_FOLDER_ID: ${{ vars.AI_GEOPOLITIC_ARCHIVE_FOLDER_ID }}
+
 jobs:
   tests:
     name: Offline video orchestration and at-most-once regression

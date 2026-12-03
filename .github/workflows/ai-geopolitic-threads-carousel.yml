@@ -44,6 +44,9 @@ concurrency:
   group: ai-geopolitic-threads-serial-release
   cancel-in-progress: false
 
+env:
+  AI_GEOPOLITIC_ARCHIVE_FOLDER_ID: ${{ vars.AI_GEOPOLITIC_ARCHIVE_FOLDER_ID }}
+
 jobs:
   tests:
     name: Fail-closed Threads validation tests (zero publication)

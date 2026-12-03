@@ -38,6 +38,9 @@ concurrency:
   group: ai-geopolitic-threads-video-serial-${{ inputs.episode }}-${{ inputs.date_sast }}
   cancel-in-progress: false
 
+env:
+  AI_GEOPOLITIC_ARCHIVE_FOLDER_ID: ${{ vars.AI_GEOPOLITIC_ARCHIVE_FOLDER_ID }}
+
 jobs:
   tests:
     name: Offline stage, account and at-most-once regression suite

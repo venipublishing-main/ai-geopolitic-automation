@@ -36,6 +36,9 @@ concurrency:
   group: ai-geopolitic-auto-release-controller
   cancel-in-progress: false
 
+env:
+  AI_GEOPOLITIC_ARCHIVE_FOLDER_ID: ${{ vars.AI_GEOPOLITIC_ARCHIVE_FOLDER_ID }}
+
 jobs:
   detect:
     name: Exact-day Sisyphus PASS detector / one-time platform dispatcher
