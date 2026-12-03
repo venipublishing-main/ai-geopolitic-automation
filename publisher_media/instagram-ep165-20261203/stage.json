@@ -1,0 +1,95 @@
+{
+  "ai_info_required": true,
+  "approved_for_publication": false,
+  "archive_folder_id": "1Q6CdTUIfR8_6vg3H38_rpcBrDXe95zbT",
+  "caption_sha256": "3e26e0dc398c4df0eab97937fd3a1ae65c94abd9c8c1df7bf4f7d34548f74fbf",
+  "date_sast": "2026-12-03",
+  "episode": "Ep165",
+  "media": [
+    {
+      "bytes": 1010044,
+      "height": 1350,
+      "name": "Slide01of10.jpg",
+      "sha256": "bfc4e56977dde143cb4acb33135b7ddd1eab6debf7eed2e14c9a1df9e148e865",
+      "source_sha256": "8b3e6f9afaf3d8c158e1d92c53b53e7a08247b42bef039b4878a52b7e3df7fb3",
+      "width": 1080
+    },
+    {
+      "bytes": 1011270,
+      "height": 1350,
+      "name": "Slide02of10.jpg",
+      "sha256": "9793ca236df8f8e817146c43a72e5487b7e8bafb31754356f810edec0956e26b",
+      "source_sha256": "cad0b3ec0c63a474de8b38af0b47cc50f97fe0641f2f7f7f8122918b46f56872",
+      "width": 1080
+    },
+    {
+      "bytes": 1014683,
+      "height": 1350,
+      "name": "Slide03of10.jpg",
+      "sha256": "034e9e9904f71d360576856e80b70c50ce24ae0e806e11ab04b18fc54ff694a2",
+      "source_sha256": "51712bc2d3c0acad5b491d047cd19b4f0bb165cc1cf2fd76d3faa721df689808",
+      "width": 1080
+    },
+    {
+      "bytes": 1022919,
+      "height": 1350,
+      "name": "Slide04of10.jpg",
+      "sha256": "fb001807c14c8670630193ef153502e0e3e8d485b1d7d21c50ad30fc39b2b620",
+      "source_sha256": "87db36179789af1f56d4416b439144677fa53ee86054ae4296f20baddeecfb13",
+      "width": 1080
+    },
+    {
+      "bytes": 967079,
+      "height": 1350,
+      "name": "Slide05of10.jpg",
+      "sha256": "ee646dea70cc05d1dfe5da2606ddbd04797b73d21d28206c93cee0b778fa04b8",
+      "source_sha256": "9bd5773a67dbf2723333c539b12a68436670f12d2fc899a3694e51003a9f9fd4",
+      "width": 1080
+    },
+    {
+      "bytes": 1028671,
+      "height": 1350,
+      "name": "Slide06of10.jpg",
+      "sha256": "5fc0c23eb69d1278af6806ad47fbc6b5e157a27a4443630eda00f0ad915c59ce",
+      "source_sha256": "5a2401ebf2453bff636071c6178feed67f81abadd5c758f07685fbf818686296",
+      "width": 1080
+    },
+    {
+      "bytes": 1065847,
+      "height": 1350,
+      "name": "Slide07of10.jpg",
+      "sha256": "8385241ceaecb34d324aa7a951dd732536089ec4e9f6f8f529e80be7065445fe",
+      "source_sha256": "e18647f7aff8cb7a463883cd8eb86ff825ce8142598dec4f80df02309e863e52",
+      "width": 1080
+    },
+    {
+      "bytes": 1008053,
+      "height": 1350,
+      "name": "Slide08of10.jpg",
+      "sha256": "1e7bca4b14a6e7fbb47f5b7d9874be65cfdad1195712d48e4b52be03711bbd06",
+      "source_sha256": "bf7367ecda579a6dbb88badb9cc5ed20ec9a8ecb02e178aa348104e611d13126",
+      "width": 1080
+    },
+    {
+      "bytes": 997654,
+      "height": 1350,
+      "name": "Slide09of10.jpg",
+      "sha256": "cbe8aa65f1ac452c6f553a389543dbc621925c1bc45f70039793dd265a03194e",
+      "source_sha256": "5911595621e2ea03771943bff19975909e625fdc16bb13d8fee48b3cd8188a12",
+      "width": 1080
+    },
+    {
+      "bytes": 988822,
+      "height": 1350,
+      "name": "Slide10of10.jpg",
+      "sha256": "4562941c1d09b4121961438c779549d056f0edf6caa5407f6151d31ce1bcd50b",
+      "source_sha256": "e3ea455bc90cfbf38d6b9da07a44fec28e3bdae25d0a4102be8be134ed2bb81a",
+      "width": 1080
+    }
+  ],
+  "post_target": "INSTAGRAM_CAROUSEL_ONLY",
+  "published": false,
+  "schema": "ai-geopolitic.instagram.stage-receipt.v1",
+  "slide_count": 10,
+  "status": "STAGED_FOR_REVIEW_NOT_PUBLISHED"
+}
