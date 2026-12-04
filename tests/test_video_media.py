@@ -85,7 +85,7 @@ def test_shared_stage_can_only_be_reused_for_identical_drive_qc(monkeypatch, tmp
     folder.mkdir(parents=True)
     video = b"mock-mp4" * 25000
     (folder / "reel.mp4").write_bytes(video)
-    (folder / "caption.txt").write_text(CAPTION)
+    (folder / "caption.txt").write_bytes(CAPTION.encode("utf-8"))
     details = {"width": 1080, "height": 1920, "fps": 30, "duration_seconds": 18.0,
                "video_codec": "h264", "audio_codec": "aac", "bytes": len(video),
                "sha256": hashlib.sha256(video).hexdigest()}

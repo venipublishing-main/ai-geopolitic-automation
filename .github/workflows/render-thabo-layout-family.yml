@@ -6,8 +6,13 @@ on:
 permissions:
   contents: read
 
+env:
+  AIG_STORAGE_BINDING: ${{ vars.AIG_STORAGE_BINDING }}
+
 jobs:
   render:
+    if: ${{ vars.AIG_STORAGE_BINDING != 'standalone' || contains(fromJSON(vars.AIG_QUALIFIED_RENDER_WORKFLOWS || '[]'), github.workflow_ref) }}
+    environment: ${{ vars.AIG_STORAGE_BINDING == 'standalone' && 'aig-standalone-writer' || 'aig-legacy' }}
     runs-on: ubuntu-latest
 
     steps:
@@ -48,18 +53,23 @@ jobs:
 
       - name: Configure rclone
         env:
-          RCLONE_DRIVE_CLIENT_ID: ${{ secrets.RCLONE_DRIVE_CLIENT_ID }}
-          RCLONE_DRIVE_CLIENT_SECRET: ${{ secrets.RCLONE_DRIVE_CLIENT_SECRET }}
-          RCLONE_DRIVE_TOKEN: ${{ secrets.RCLONE_DRIVE_TOKEN }}
-          AI_GEOPOLITIC_DRIVE_ROOT_FOLDER_ID: ${{ secrets.AI_GEOPOLITIC_DRIVE_ROOT_FOLDER_ID }}
+          RCLONE_DRIVE_CLIENT_ID: ${{ secrets[vars.AIG_STORAGE_BINDING == 'standalone' && 'AIG_STANDALONE_CLIENT_ID' || 'RCLONE_DRIVE_CLIENT_ID'] }}
+          RCLONE_DRIVE_CLIENT_SECRET: ${{ secrets[vars.AIG_STORAGE_BINDING == 'standalone' && 'AIG_STANDALONE_CLIENT_SECRET' || 'RCLONE_DRIVE_CLIENT_SECRET'] }}
+          RCLONE_DRIVE_TOKEN: ${{ secrets[vars.AIG_STORAGE_BINDING == 'standalone' && 'AIG_STANDALONE_WRITER_TOKEN' || 'RCLONE_DRIVE_TOKEN'] }}
+          AI_GEOPOLITIC_DRIVE_ROOT_FOLDER_ID: ${{ secrets[vars.AIG_STORAGE_BINDING == 'standalone' && 'AIG_STANDALONE_ROOT_ID' || 'AI_GEOPOLITIC_DRIVE_ROOT_FOLDER_ID'] }}
         run: |
+          drive_scope=drive
+          if [ "${AIG_STORAGE_BINDING:-}" = standalone ]; then
+            drive_scope=drive.file
+            test -n "$RCLONE_DRIVE_TOKEN" && test -n "$AI_GEOPOLITIC_DRIVE_ROOT_FOLDER_ID" && test -n "$RCLONE_DRIVE_CLIENT_ID" && test -n "$RCLONE_DRIVE_CLIENT_SECRET" || exit 1
+          fi
           mkdir -p ~/.config/rclone
           printf '%s\n' \
             '[ai_geopolitic_drive]' \
             'type = drive' \
             "client_id = ${RCLONE_DRIVE_CLIENT_ID}" \
             "client_secret = ${RCLONE_DRIVE_CLIENT_SECRET}" \
-            'scope = drive' \
+            "scope = ${drive_scope}" \
             "token = ${RCLONE_DRIVE_TOKEN}" \
             "root_folder_id = ${AI_GEOPOLITIC_DRIVE_ROOT_FOLDER_ID}" \
             > ~/.config/rclone/rclone.conf

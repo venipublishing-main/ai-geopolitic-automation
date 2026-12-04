@@ -19,6 +19,10 @@ from pathlib import Path
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 ARCHIVE_PARENT_ID = "1QcCh-qMHOH97ZWdTLULwNygibJcZRb4q"
+if os.environ.get("AIG_STORAGE_BINDING") == "standalone":
+    ARCHIVE_PARENT_ID = os.environ.get("AI_GEOPOLITIC_ARCHIVE_FOLDER_ID", "")
+    if not re.fullmatch(r"[a-zA-Z0-9_-]{10,100}", ARCHIVE_PARENT_ID) or ARCHIVE_PARENT_ID == "1QcCh-qMHOH97ZWdTLULwNygibJcZRb4q":
+        raise ValueError("Standalone episode archive ID is missing or invalid")
 EXPECTED_HANDOFF_SCHEMA = "ai-geopolitic.publisher.production-handoff.v1"
 HANDOFF_COMPONENTS = {
     "rnd", "slide_design", "carousel_10", "carousel_caption",
@@ -75,6 +79,8 @@ def verify_handoff(handoff: dict, episode: str, day: date, folder_id: str) -> No
     """Production PASS proves QC completion, never social-platform consent."""
     if (
         not isinstance(handoff, dict)
+        or handoff.get("qualification_only")
+        or handoff.get("publication_authorized") is False
         or handoff.get("schema") != EXPECTED_HANDOFF_SCHEMA
         or handoff.get("episode_id") != episode
         or handoff.get("production_date_sast") != day.isoformat()

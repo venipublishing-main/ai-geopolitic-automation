@@ -62,6 +62,13 @@ def archived_episode():
     return folder, files, raw, qc, handoff
 
 
+@pytest.mark.parametrize("marker", [{"qualification_only": True}, {"publication_authorized": False}])
+def test_private_handoff_is_rejected_in_production(marker):
+    folder, _, _, _, handoff = archived_episode()
+    with pytest.raises(tm.ThreadsBlocked):
+        tm.verify_handoff({**handoff, **marker}, "Ep145", date(2026, 11, 13), folder)
+
+
 def patch_archive(monkeypatch):
     folder, files, raw, qc, handoff = archived_episode()
 

@@ -48,6 +48,10 @@ concurrency:
   group: ai-geopolitic-instagram-serial-release
   cancel-in-progress: false
 
+env:
+  AIG_STORAGE_BINDING: ${{ vars.AIG_STORAGE_BINDING }}
+  AI_GEOPOLITIC_ARCHIVE_FOLDER_ID: ${{ vars.AIG_STANDALONE_ARCHIVE_ID }}
+
 jobs:
   tests:
     name: Fail-closed Instagram and archive tests (zero publication)
@@ -62,6 +66,7 @@ jobs:
       - run: python -m pytest -q tests/test_threads_media.py tests/test_instagram_media.py tests/test_instagram_release.py tests/test_auto_release.py
 
   release:
+    environment: ${{ vars.AIG_STORAGE_BINDING == 'standalone' && 'aig-standalone-reader' || 'aig-legacy' }}
     name: Exact archive preflight / optional one-time Instagram carousel
     needs: tests
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
@@ -84,8 +89,8 @@ jobs:
       - run: python -m pip install Pillow==11.3.0
       - name: Require exact human approval before any live publishing
         env:
-          RCLONE_DRIVE_TOKEN: ${{ secrets.RCLONE_DRIVE_TOKEN }}
-          AI_GEOPOLITIC_DRIVE_ROOT_FOLDER_ID: ${{ secrets.AI_GEOPOLITIC_DRIVE_ROOT_FOLDER_ID }}
+          RCLONE_DRIVE_TOKEN: ${{ secrets[vars.AIG_STORAGE_BINDING == 'standalone' && 'AIG_STANDALONE_READER_TOKEN' || 'RCLONE_DRIVE_TOKEN'] }}
+          AI_GEOPOLITIC_DRIVE_ROOT_FOLDER_ID: ${{ secrets[vars.AIG_STORAGE_BINDING == 'standalone' && 'AIG_STANDALONE_ROOT_ID' || 'AI_GEOPOLITIC_DRIVE_ROOT_FOLDER_ID'] }}
           AI_GEO_IG_ACCESS_TOKEN: ${{ secrets.AI_GEO_IG_ACCESS_TOKEN }}
         shell: bash
         run: |
@@ -112,13 +117,18 @@ jobs:
           sudo apt-get install -y -qq rclone
       - name: Configure authenticated Drive archive source
         env:
-          RCLONE_DRIVE_CLIENT_ID: ${{ secrets.RCLONE_DRIVE_CLIENT_ID }}
-          RCLONE_DRIVE_CLIENT_SECRET: ${{ secrets.RCLONE_DRIVE_CLIENT_SECRET }}
-          RCLONE_DRIVE_TOKEN: ${{ secrets.RCLONE_DRIVE_TOKEN }}
-          AI_GEOPOLITIC_DRIVE_ROOT_FOLDER_ID: ${{ secrets.AI_GEOPOLITIC_DRIVE_ROOT_FOLDER_ID }}
+          RCLONE_DRIVE_CLIENT_ID: ${{ secrets[vars.AIG_STORAGE_BINDING == 'standalone' && 'AIG_STANDALONE_CLIENT_ID' || 'RCLONE_DRIVE_CLIENT_ID'] }}
+          RCLONE_DRIVE_CLIENT_SECRET: ${{ secrets[vars.AIG_STORAGE_BINDING == 'standalone' && 'AIG_STANDALONE_CLIENT_SECRET' || 'RCLONE_DRIVE_CLIENT_SECRET'] }}
+          RCLONE_DRIVE_TOKEN: ${{ secrets[vars.AIG_STORAGE_BINDING == 'standalone' && 'AIG_STANDALONE_READER_TOKEN' || 'RCLONE_DRIVE_TOKEN'] }}
+          AI_GEOPOLITIC_DRIVE_ROOT_FOLDER_ID: ${{ secrets[vars.AIG_STORAGE_BINDING == 'standalone' && 'AIG_STANDALONE_ROOT_ID' || 'AI_GEOPOLITIC_DRIVE_ROOT_FOLDER_ID'] }}
         shell: bash
         run: |
           set -euo pipefail
+          drive_scope=drive
+          if [ "${AIG_STORAGE_BINDING:-}" = standalone ]; then
+            drive_scope=drive.readonly
+            test -n "$RCLONE_DRIVE_TOKEN" && test -n "$AI_GEOPOLITIC_DRIVE_ROOT_FOLDER_ID" && test -n "$RCLONE_DRIVE_CLIENT_ID" && test -n "$RCLONE_DRIVE_CLIENT_SECRET" || exit 1
+          fi
           mkdir -p "$HOME/.config/rclone"
           chmod 700 "$HOME/.config/rclone"
           printf '%s\n' \
@@ -126,7 +136,7 @@ jobs:
             'type = drive' \
             "client_id = ${RCLONE_DRIVE_CLIENT_ID}" \
             "client_secret = ${RCLONE_DRIVE_CLIENT_SECRET}" \
-            'scope = drive' \
+            "scope = ${drive_scope}" \
             "token = ${RCLONE_DRIVE_TOKEN}" \
             "root_folder_id = ${AI_GEOPOLITIC_DRIVE_ROOT_FOLDER_ID}" \
             > "$HOME/.config/rclone/rclone.conf"
