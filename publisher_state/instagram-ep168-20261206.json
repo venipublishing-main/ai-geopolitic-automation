@@ -1,5 +1,6 @@
 {
   "ai_info_required": true,
+  "ai_info_verified": true,
   "caption_sha256": "db618d5467134dfd378e5c5ef333977d18a4ab5dab4998e5454dc7b03209996a",
   "carousel_items": 10,
   "claimed_utc": "2026-12-06T02:29:16.601246+00:00",
@@ -7,8 +8,11 @@
   "episode": "Ep168",
   "github_run_id": "47598373811",
   "instagram_account": "ai_geopolitic",
+  "instagram_media_id": "18124679921087987",
+  "instagram_permalink": "https://www.instagram.com/p/DglyOHxkYdX/",
   "instagram_user_id": "17841415528251186",
   "public_media_commit": "4198b33cd554be1534b12a97f0e2aea6c338667a",
+  "published_utc": "2026-12-06T02:30:11.891686+00:00",
   "schema": "ai-geopolitic.instagram.publication-receipt.v1",
-  "status": "CLAIMED_NO_AUTOMATIC_RETRY"
+  "status": "PUBLISHED_AI_INFO_VERIFIED"
 }
