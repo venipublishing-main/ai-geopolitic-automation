@@ -4,7 +4,8 @@
   "episode": "Ep171",
   "instagram-reel_claimed_utc": "2026-12-09T11:34:29.601152+00:00",
   "instagram-reel_dispatched_utc": "2026-12-09T11:34:32.281105+00:00",
-  "phase": "THREADS_VIDEO_DISPATCHED",
+  "instagram-story_claimed_utc": "2026-12-09T11:39:46.595002+00:00",
+  "phase": "INSTAGRAM_STORY_CLAIMED_BEFORE_DISPATCH",
   "schema": "ai-geopolitic.publisher.automatic-video-day.v1",
   "threads-video_claimed_utc": "2026-12-09T11:37:37.924581+00:00",
   "threads-video_dispatched_utc": "2026-12-09T11:37:40.582741+00:00"
