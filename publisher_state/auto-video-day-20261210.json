@@ -4,7 +4,8 @@
   "episode": "Ep172",
   "instagram-reel_claimed_utc": "2026-12-10T10:33:01.001892+00:00",
   "instagram-reel_dispatched_utc": "2026-12-10T10:33:04.754005+00:00",
-  "phase": "THREADS_VIDEO_CLAIMED_BEFORE_DISPATCH",
+  "phase": "THREADS_VIDEO_DISPATCHED",
   "schema": "ai-geopolitic.publisher.automatic-video-day.v1",
-  "threads-video_claimed_utc": "2026-12-10T10:35:46.081552+00:00"
+  "threads-video_claimed_utc": "2026-12-10T10:35:46.081552+00:00",
+  "threads-video_dispatched_utc": "2026-12-10T10:35:48.960396+00:00"
 }
