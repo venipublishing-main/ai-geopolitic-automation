@@ -1,13 +1,19 @@
 {
+  "ai_disclosure_submitted_to_meta": true,
   "caption_sha256": "feb56d8c462d162c3f242ccbff98ad759f871245c0c720e8388eb558aaa8822c",
+  "caption_verification": "META_ONE_TOPIC_HASH_REMOVED",
   "carousel_items": 10,
+  "carousel_items_verified": 10,
   "claimed_utc": "2026-12-11T02:54:05.353025+00:00",
   "date_sast": "2026-12-11",
   "episode": "Ep173",
   "github_run_id": "48701570066",
   "public_media_commit": "7d08ac871bb053fd57b86cda60f0cc02fd15418d",
+  "published_utc": "2026-12-11T02:55:17.037491+00:00",
   "schema": "ai-geopolitic.threads.publication-receipt.v1",
-  "status": "CLAIMED_NO_AUTOMATIC_RETRY",
+  "status": "PUBLISHED_VERIFIED",
   "threads_account": "ai_geopolitic",
+  "threads_media_id": "18019450181967031",
+  "threads_permalink": "https://www.threads.com/@ai_geopolitic/post/DgytEPvFn5d",
   "threads_user_id": "40667622232822942"
 }
