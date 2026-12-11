@@ -2,6 +2,7 @@
   "created_utc": "2026-12-11T02:49:57.684496+00:00",
   "date_sast": "2026-12-11",
   "episode": "Ep173",
-  "phase": "INSTAGRAM_CLAIMED_BEFORE_DISPATCH",
+  "instagram_dispatched_utc": "2026-12-11T04:50:00.288421+02:00",
+  "phase": "INSTAGRAM_DISPATCHED",
   "schema": "ai-geopolitic.publisher.automatic-dispatch-day.v1"
 }
