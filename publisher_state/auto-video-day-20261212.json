@@ -3,6 +3,7 @@
   "date_sast": "2026-12-12",
   "episode": "Ep174",
   "instagram-reel_claimed_utc": "2026-12-12T02:50:15.947759+00:00",
-  "phase": "INSTAGRAM_REEL_CLAIMED_BEFORE_DISPATCH",
+  "instagram-reel_dispatched_utc": "2026-12-12T02:50:18.459702+00:00",
+  "phase": "INSTAGRAM_REEL_DISPATCHED",
   "schema": "ai-geopolitic.publisher.automatic-video-day.v1"
 }
