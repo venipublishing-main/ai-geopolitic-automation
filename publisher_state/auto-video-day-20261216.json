@@ -4,7 +4,8 @@
   "episode": "Ep178",
   "instagram-reel_claimed_utc": "2026-12-16T02:43:00.627360+00:00",
   "instagram-reel_dispatched_utc": "2026-12-16T02:43:02.897506+00:00",
-  "phase": "THREADS_VIDEO_CLAIMED_BEFORE_DISPATCH",
+  "phase": "THREADS_VIDEO_DISPATCHED",
   "schema": "ai-geopolitic.publisher.automatic-video-day.v1",
-  "threads-video_claimed_utc": "2026-12-16T02:45:59.128174+00:00"
+  "threads-video_claimed_utc": "2026-12-16T02:45:59.128174+00:00",
+  "threads-video_dispatched_utc": "2026-12-16T02:46:01.339751+00:00"
 }
