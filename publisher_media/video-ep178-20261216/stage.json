@@ -1,0 +1,71 @@
+{
+  "ai_info_required": true,
+  "archive_folder_id": "1fLrmiOUlI-G3OKqKXLRx_YYPFi3Q854A",
+  "audio_master_id": "VS001_AIGeopolitic_C_v04b_HookFocus_18s_MASTER",
+  "audio_master_sha256": "3c0824d3af1cba53a60edd1757e95d7ea8b400af5d2e8f13d7dd0da4d7e8c3b3",
+  "caption_sha256": "78f45b9f2e101c67fba69845dad8836aaa566da9f1e9419d6cdcdd439bed18e1",
+  "date_sast": "2026-12-16",
+  "duration_seconds": 18.0,
+  "episode": "Ep178",
+  "frame_count": 6,
+  "post_target": "THREE_INDEPENDENT_VIDEO_PUBLISHERS",
+  "published": false,
+  "schema": "ai-geopolitic.publisher.video-stage.v1",
+  "source_frames": [
+    {
+      "drive_id": "1XKNzbNbE6KHikV6BarxEVvztdW4tFc1r",
+      "height": 1920,
+      "name": "ReelFrame01of06.png",
+      "sha256": "7382538752606cf7469deeef62191614c323cf5741dc71cd2827e959d34b16cb",
+      "width": 1080
+    },
+    {
+      "drive_id": "1i6YDs9LczMNHUCEIunvgNlhwWf8dC24k",
+      "height": 1920,
+      "name": "ReelFrame02of06.png",
+      "sha256": "e83ebc00c6dc70f65f682a9f48266dfa6451a96ec59a6417cae8a1b0a67b7335",
+      "width": 1080
+    },
+    {
+      "drive_id": "1FnRsXCjxtQJKujkf-D-WBge8BLsuEy0i",
+      "height": 1920,
+      "name": "ReelFrame03of06.png",
+      "sha256": "fbb1ba8214bf0ce4df7d99c6e415d9d37ed4d72dfce8bfc7bef073574f8588e1",
+      "width": 1080
+    },
+    {
+      "drive_id": "1DBQ9ESr4giaLTClcRVdxen93QglTX_fJ",
+      "height": 1920,
+      "name": "ReelFrame04of06.png",
+      "sha256": "c5d753446041151012e1d20e1799f03063668d846b367593af5a1e4c6b1346a0",
+      "width": 1080
+    },
+    {
+      "drive_id": "1bN8hVmBHmpeqF1_y2oTnszXs1UG2Rjow",
+      "height": 1920,
+      "name": "ReelFrame05of06.png",
+      "sha256": "bc54ed29b31fac2dc23e80694deec0408d00de49ced289503303f41cc14f5346",
+      "width": 1080
+    },
+    {
+      "drive_id": "1aGg8OVAMW0uJoFBT188a8DdKp3Jal0lL",
+      "height": 1920,
+      "name": "ReelFrame06of06.png",
+      "sha256": "c9659b0baa6e5d764ed8f2674e97462f6f66dacf045290808a00d18b735b1817",
+      "width": 1080
+    }
+  ],
+  "status": "STAGED_NOT_PUBLISHED",
+  "video": {
+    "audio_codec": "aac",
+    "bytes": 16676884,
+    "duration_seconds": 18.0,
+    "fps": 30,
+    "height": 1920,
+    "name": "reel.mp4",
+    "sha256": "59e7d5f9c7a6f7107e0cef0d55527b17be1b613bde302e22fbad9288cc1e286a",
+    "video_codec": "h264",
+    "width": 1080
+  },
+  "video_variant": "C_Stronger"
+}
