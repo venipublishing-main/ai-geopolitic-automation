@@ -1,0 +1,16 @@
+{
+  "account": "ai_geopolitic",
+  "account_id": "40667622232822942",
+  "audio_master_sha256": "3c0824d3af1cba53a60edd1757e95d7ea8b400af5d2e8f13d7dd0da4d7e8c3b3",
+  "caption_sent": true,
+  "caption_sha256": "3da980d7aaaf10301660c92233a3bce20c4c348181e749026adbcb74364ad160",
+  "claimed_utc": "2026-12-17T02:00:40.061497+00:00",
+  "date_sast": "2026-12-17",
+  "episode": "Ep179",
+  "github_run_id": "49955377347",
+  "public_media_commit": "a7178575858962d2d7f3c4db82a52e46e12e9d1f",
+  "schema": "ai-geopolitic.publisher.video-publication-receipt.v1",
+  "status": "CLAIMED_NO_AUTOMATIC_RETRY",
+  "surface": "threads-video",
+  "video_sha256": "2c3dac6525b1c43427007d6fe31ae9eadcac936cc41c11fa8b79778f48bf497f"
+}
