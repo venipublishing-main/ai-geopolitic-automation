@@ -1,16 +1,22 @@
 {
   "account": "ai_geopolitic",
   "account_id": "40667622232822942",
+  "ai_disclosure_submitted_to_meta": true,
   "audio_master_sha256": "3c0824d3af1cba53a60edd1757e95d7ea8b400af5d2e8f13d7dd0da4d7e8c3b3",
   "caption_sent": true,
   "caption_sha256": "b11db6e21d923c3854459d0be90af72eb61ea2de33e7e00e03e60e9f3e919d63",
+  "caption_verification": "META_ONE_TOPIC_HASH_REMOVED",
   "claimed_utc": "2026-12-19T02:13:15.800936+00:00",
   "date_sast": "2026-12-19",
   "episode": "Ep181",
   "github_run_id": "50429968824",
+  "media_type_verified": "VIDEO",
   "public_media_commit": "57ef50760e17d8aa11c5acf1a6d19640a9f64c58",
+  "published_utc": "2026-12-19T02:13:56.800775+00:00",
   "schema": "ai-geopolitic.publisher.video-publication-receipt.v1",
-  "status": "CLAIMED_NO_AUTOMATIC_RETRY",
+  "status": "PUBLISHED_VERIFIED",
   "surface": "threads-video",
+  "threads_media_id": "18212786371336770",
+  "threads_permalink": "https://www.threads.com/@ai_geopolitic/post/DhHOpXXCheP",
   "video_sha256": "d8bec1abc5d2569acf2ac391de0978eb9bac3b6759d6f510a3d19d465ce4a3fb"
 }
