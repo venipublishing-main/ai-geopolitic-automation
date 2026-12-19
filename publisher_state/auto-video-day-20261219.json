@@ -5,7 +5,8 @@
   "instagram-reel_claimed_utc": "2026-12-19T02:08:01.469815+00:00",
   "instagram-reel_dispatched_utc": "2026-12-19T02:08:03.636095+00:00",
   "instagram-story_claimed_utc": "2026-12-19T02:14:14.005806+00:00",
-  "phase": "INSTAGRAM_STORY_CLAIMED_BEFORE_DISPATCH",
+  "instagram-story_dispatched_utc": "2026-12-19T02:14:16.012187+00:00",
+  "phase": "INSTAGRAM_STORY_DISPATCHED",
   "schema": "ai-geopolitic.publisher.automatic-video-day.v1",
   "threads-video_claimed_utc": "2026-12-19T02:10:59.398403+00:00",
   "threads-video_dispatched_utc": "2026-12-19T02:11:01.410758+00:00"
