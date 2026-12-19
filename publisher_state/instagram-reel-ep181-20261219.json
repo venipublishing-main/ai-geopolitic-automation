@@ -1,6 +1,7 @@
 {
   "account": "ai_geopolitic",
   "account_id": "17841415528251186",
+  "ai_info_verified": true,
   "audio_master_sha256": "3c0824d3af1cba53a60edd1757e95d7ea8b400af5d2e8f13d7dd0da4d7e8c3b3",
   "caption_sent": true,
   "caption_sha256": "b11db6e21d923c3854459d0be90af72eb61ea2de33e7e00e03e60e9f3e919d63",
@@ -8,9 +9,13 @@
   "date_sast": "2026-12-19",
   "episode": "Ep181",
   "github_run_id": "50429656658",
+  "instagram_media_id": "18122747632807394",
+  "instagram_permalink": "https://www.instagram.com/reel/DhHOSLOw-bY/",
+  "media_product_type_verified": "REELS",
   "public_media_commit": "57ef50760e17d8aa11c5acf1a6d19640a9f64c58",
+  "published_utc": "2026-12-19T02:10:47.878157+00:00",
   "schema": "ai-geopolitic.publisher.video-publication-receipt.v1",
-  "status": "CLAIMED_NO_AUTOMATIC_RETRY",
+  "status": "PUBLISHED_AI_INFO_VERIFIED",
   "surface": "instagram-reel",
   "video_sha256": "d8bec1abc5d2569acf2ac391de0978eb9bac3b6759d6f510a3d19d465ce4a3fb"
 }
