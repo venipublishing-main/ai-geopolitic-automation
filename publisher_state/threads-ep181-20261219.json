@@ -1,13 +1,19 @@
 {
+  "ai_disclosure_submitted_to_meta": true,
   "caption_sha256": "846efdf9a93bb8066b7ae23e577ca8447f9c55d88370100a5724d7254bc9e797",
+  "caption_verification": "META_ONE_TOPIC_HASH_REMOVED",
   "carousel_items": 10,
+  "carousel_items_verified": 10,
   "claimed_utc": "2026-12-19T02:06:33.658305+00:00",
   "date_sast": "2026-12-19",
   "episode": "Ep181",
   "github_run_id": "50429352357",
   "public_media_commit": "6e0a64330001fade16b43bcde4bcdd1d589e4e42",
+  "published_utc": "2026-12-19T02:07:45.961447+00:00",
   "schema": "ai-geopolitic.threads.publication-receipt.v1",
-  "status": "CLAIMED_NO_AUTOMATIC_RETRY",
+  "status": "PUBLISHED_VERIFIED",
   "threads_account": "ai_geopolitic",
+  "threads_media_id": "18114580016364610",
+  "threads_permalink": "https://www.threads.com/@ai_geopolitic/post/DhHN-_CnMmB",
   "threads_user_id": "40667622232822942"
 }
