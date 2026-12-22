@@ -1,0 +1,14 @@
+{
+  "ai_info_required": true,
+  "caption_sha256": "1853122553f20893d319de305d389ba637d6d98fa352af7e79455b12fef986e9",
+  "carousel_items": 10,
+  "claimed_utc": "2026-12-22T02:22:26.423776+00:00",
+  "date_sast": "2026-12-22",
+  "episode": "Ep184",
+  "github_run_id": "50952884332",
+  "instagram_account": "ai_geopolitic",
+  "instagram_user_id": "17841415528251186",
+  "public_media_commit": "406ba3567a9333d39f662282a5b05c1caa9a0d1f",
+  "schema": "ai-geopolitic.instagram.publication-receipt.v1",
+  "status": "CLAIMED_NO_AUTOMATIC_RETRY"
+}
