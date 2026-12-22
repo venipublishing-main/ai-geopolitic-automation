@@ -1,13 +1,19 @@
 {
+  "ai_disclosure_submitted_to_meta": true,
   "caption_sha256": "1853122553f20893d319de305d389ba637d6d98fa352af7e79455b12fef986e9",
+  "caption_verification": "META_ONE_TOPIC_HASH_REMOVED",
   "carousel_items": 10,
+  "carousel_items_verified": 10,
   "claimed_utc": "2026-12-22T02:25:43.302509+00:00",
   "date_sast": "2026-12-22",
   "episode": "Ep184",
   "github_run_id": "50953577407",
   "public_media_commit": "fe64a048225f81e419c4cf63637408396b033c1e",
+  "published_utc": "2026-12-22T02:26:59.230642+00:00",
   "schema": "ai-geopolitic.threads.publication-receipt.v1",
-  "status": "CLAIMED_NO_AUTOMATIC_RETRY",
+  "status": "PUBLISHED_VERIFIED",
   "threads_account": "ai_geopolitic",
+  "threads_media_id": "18017959710005565",
+  "threads_permalink": "https://www.threads.com/@ai_geopolitic/post/DhO-kskjdM_",
   "threads_user_id": "40667622232822942"
 }
