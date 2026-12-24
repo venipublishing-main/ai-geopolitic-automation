@@ -1,16 +1,22 @@
 {
   "account": "ai_geopolitic",
   "account_id": "40667622232822942",
+  "ai_disclosure_submitted_to_meta": true,
   "audio_master_sha256": "3c0824d3af1cba53a60edd1757e95d7ea8b400af5d2e8f13d7dd0da4d7e8c3b3",
   "caption_sent": true,
   "caption_sha256": "cc847da3a8e39dd52ae31c4549ce4cf3390e68e32512fe8e7a3aca7cd478d2ce",
+  "caption_verification": "META_ONE_TOPIC_HASH_REMOVED",
   "claimed_utc": "2026-12-24T03:00:05.460241+00:00",
   "date_sast": "2026-12-24",
   "episode": "Ep186",
   "github_run_id": "51495030241",
+  "media_type_verified": "VIDEO",
   "public_media_commit": "31d3a9a212955a94bab83b5bbb15f514ef275193",
+  "published_utc": "2026-12-24T03:00:40.127454+00:00",
   "schema": "ai-geopolitic.publisher.video-publication-receipt.v1",
-  "status": "CLAIMED_NO_AUTOMATIC_RETRY",
+  "status": "PUBLISHED_VERIFIED",
   "surface": "threads-video",
+  "threads_media_id": "18085445048383719",
+  "threads_permalink": "https://www.threads.com/@ai_geopolitic/post/DhUL-eCBLEH",
   "video_sha256": "ad411400d224dda7999f5e0ef1e3601d9a7b6aa3358d9d0e220b9b67f65570b4"
 }
