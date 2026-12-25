@@ -1,0 +1,13 @@
+{
+  "caption_sha256": "3083afa14e4b445a2c747514b8c6362e7d01252492ff910966b33e88a326d1ec",
+  "carousel_items": 10,
+  "claimed_utc": "2026-12-25T02:41:12.991579+00:00",
+  "date_sast": "2026-12-25",
+  "episode": "Ep187",
+  "github_run_id": "51710921629",
+  "public_media_commit": "2d41d4c9d7e9852fa385b0bb22ec859257f43086",
+  "schema": "ai-geopolitic.threads.publication-receipt.v1",
+  "status": "CLAIMED_NO_AUTOMATIC_RETRY",
+  "threads_account": "ai_geopolitic",
+  "threads_user_id": "40667622232822942"
+}
