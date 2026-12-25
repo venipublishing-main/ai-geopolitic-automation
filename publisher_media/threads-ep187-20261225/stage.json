@@ -1,0 +1,82 @@
+{
+  "schema": "ai-geopolitic.threads.stage-receipt.v1",
+  "episode": "Ep187",
+  "date_sast": "2026-12-25",
+  "archive_folder_id": "1mhbcNK8FrbvfEoJJ1YWNZhSASptxWqQ1",
+  "caption_sha256": "3083afa14e4b445a2c747514b8c6362e7d01252492ff910966b33e88a326d1ec",
+  "media": [
+    {
+      "name": "Slide01of10.jpg",
+      "sha256": "1229b0d426a8f8baeb15b735080242d34d5466cf3d52a1c5000b6a95951192e4",
+      "bytes": 935158,
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "name": "Slide02of10.jpg",
+      "sha256": "d8b552e208d2b66c9a575ab569ddd3d8937c5264303deb538b64b09b1043c5ff",
+      "bytes": 843914,
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "name": "Slide03of10.jpg",
+      "sha256": "c8baebf9ea944b37ff41225f863df1c749156557b2c6922f1e0a11ee269a678b",
+      "bytes": 902368,
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "name": "Slide04of10.jpg",
+      "sha256": "3f315fb80a636138519a20dd0596ec5994ea234bfbc97ef3eb9d5915b367cc55",
+      "bytes": 833611,
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "name": "Slide05of10.jpg",
+      "sha256": "0df09b6c0a710c3b055c8440e185fd1db3c60746d45724d29ca15db50287f1cc",
+      "bytes": 968330,
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "name": "Slide06of10.jpg",
+      "sha256": "1893872ff17ddfa4beae183f51aff4910931559a4af7ce8da974ac3e9e960cea",
+      "bytes": 952259,
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "name": "Slide07of10.jpg",
+      "sha256": "dfa75acd9ee681043d96d2ac7f2d20d378365416677d0e8c6c2cb7ce420e8400",
+      "bytes": 787334,
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "name": "Slide08of10.jpg",
+      "sha256": "2cb1f06adbbdf8bdfd69ad7843f0420c9a0563f888af93d2984764dfb3a1c17f",
+      "bytes": 821716,
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "name": "Slide09of10.jpg",
+      "sha256": "83a42957f49a8982774800cd42d518e2793038c8ab6c65a28ac317882c99bc7e",
+      "bytes": 907451,
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "name": "Slide10of10.jpg",
+      "sha256": "067accf6dfa33de6f3bad4791e44623c7b8700280f0b5967b61dcf14983395d3",
+      "bytes": 809958,
+      "width": 1080,
+      "height": 1350
+    }
+  ],
+  "slide_count": 10,
+  "post_target": "THREADS_CAROUSEL_ONLY",
+  "published": false
+}
