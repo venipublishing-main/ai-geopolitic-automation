@@ -1,6 +1,7 @@
 {
   "account": "ai_geopolitic",
   "account_id": "17841415528251186",
+  "ai_info_verified": true,
   "audio_master_sha256": "3c0824d3af1cba53a60edd1757e95d7ea8b400af5d2e8f13d7dd0da4d7e8c3b3",
   "caption_sent": true,
   "caption_sha256": "e09be8b8683000a2353ff1d132c638c5119f9bd7f1da1c83bbff57565eea7363",
@@ -8,9 +9,13 @@
   "date_sast": "2026-12-26",
   "episode": "Ep188",
   "github_run_id": "51945494928",
+  "instagram_media_id": "18120467069025830",
+  "instagram_permalink": "https://www.instagram.com/reel/DhaUipoBd5U/",
+  "media_product_type_verified": "REELS",
   "public_media_commit": "f8a67b2309c60bac60a30ed5618d33492a69f4aa",
+  "published_utc": "2026-12-26T12:11:03.449297+00:00",
   "schema": "ai-geopolitic.publisher.video-publication-receipt.v1",
-  "status": "CLAIMED_NO_AUTOMATIC_RETRY",
+  "status": "PUBLISHED_AI_INFO_VERIFIED",
   "surface": "instagram-reel",
   "video_sha256": "81916274468a574b0d684c03f9061d46f5d5edf079f4f8bab647f6fffd08dc0f"
 }
