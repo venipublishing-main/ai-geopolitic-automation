@@ -12,6 +12,7 @@ import json
 import os
 import re
 import subprocess
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -79,22 +80,35 @@ def check_stage(episode: str, day: str, commit: str, root: Path = Path(".")) -> 
 
 
 def verify_public_images(receipt: dict, urls: list[str]) -> None:
-    """Recheck every public image byte against its staged SHA before Meta POST."""
+    """Retry only transient, read-only media GETs before any Meta access."""
     validate_public_urls(urls)
     for i, link in enumerate(urls):
-        try:
-            req = Request(link, method="GET",
-                          headers={"User-Agent": "ai-geopolitic-instagram-preflight/1.0"})
-            with urlopen(req, timeout=30) as result:
-                content_type = result.headers.get("Content-Type", "").split(";", 1)[0].lower()
-                raw = result.read(MAX_JPEG + 1)
-                if (result.status != 200 or content_type not in ("image/jpeg", "image/jpg")
-                        or not raw.startswith(b"\xff\xd8\xff")
-                        or len(raw) != receipt["media"][i]["bytes"]
-                        or sha(raw) != receipt["media"][i]["sha256"]):
-                    raise InstagramPublishBlocked("Public JPEG differs from verified stage.")
-        except (HTTPError, URLError, TimeoutError, OSError):
-            raise InstagramPublishBlocked("Public media is not safely reachable; no Meta POST.") from None
+        req = Request(link, method="GET",
+                      headers={"User-Agent": "ai-geopolitic-instagram-preflight/1.0"})
+        for delay in (2, 4, 8, None):
+            try:
+                with urlopen(req, timeout=10) as result:
+                    content_type = result.headers.get("Content-Type", "").split(";", 1)[0].lower()
+                    raw = result.read(MAX_JPEG + 1)
+                    if (result.status != 200 or content_type not in ("image/jpeg", "image/jpg")
+                            or not raw.startswith(b"\xff\xd8\xff")
+                            or len(raw) != receipt["media"][i]["bytes"]
+                            or sha(raw) != receipt["media"][i]["sha256"]):
+                        raise InstagramPublishBlocked(
+                            f"Public JPEG {i + 1} differs from verified stage; no Meta POST.")
+                break
+            except (HTTPError, URLError, TimeoutError, OSError) as exc:
+                reason = exc.reason if isinstance(exc, URLError) else exc
+                if isinstance(exc, HTTPError):
+                    detail = f"HTTP {exc.code}"
+                    transient = exc.code in (404, 429, 500, 502, 503, 504)
+                else:
+                    detail = type(reason).__name__
+                    transient = isinstance(reason, (TimeoutError, ConnectionError))
+                if delay is None or not transient:
+                    raise InstagramPublishBlocked(
+                        f"Public media slide {i + 1} is not safely reachable ({detail}); no Meta POST.") from None
+                time.sleep(delay)
 
 
 def _git(*args: str) -> str:

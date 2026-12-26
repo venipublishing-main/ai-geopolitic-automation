@@ -206,3 +206,56 @@ def test_no_automatic_retry_if_ai_label_unverified(monkeypatch, tmp_path):
         release.release(EPISODE, DAY, COMMIT, "PUBLISH_INSTAGRAM_EP146_20261114",
                         token="valid-instagram-test-token", run_id="123")
     assert sequence == ["CLAIMED_NO_AUTOMATIC_RETRY", "PUBLISHED_AI_INFO_UNVERIFIED"]
+
+
+@pytest.mark.parametrize("status,allowed", [(404, True), (503, True), (403, False)])
+def test_public_media_retry_is_only_for_transient_gets(monkeypatch, status, allowed):
+    from urllib.error import HTTPError
+    from unittest.mock import MagicMock
+    raw = b"\xff\xd8\xffstaged"
+    urls = ["https://raw.githubusercontent.com/example/repo/sha/slide.jpg"]
+    monkeypatch.setattr(release, "validate_public_urls", lambda _: None)
+    response = MagicMock(status=200, headers={"Content-Type": "image/jpeg"})
+    response.read.return_value = raw
+    response.__enter__.return_value = response
+    get = MagicMock(side_effect=[HTTPError(urls[0], status, "", {}, None), response])
+    pause = MagicMock()
+    monkeypatch.setattr(release, "urlopen", get)
+    monkeypatch.setattr(release.time, "sleep", pause)
+    receipt = {"media": [{"bytes": len(raw), "sha256": release.sha(raw)}]}
+    if allowed:
+        release.verify_public_images(receipt, urls)
+        assert get.call_count == 2
+        assert all(call.args[0].get_method() == "GET" for call in get.call_args_list)
+        pause.assert_called_once_with(2)
+    else:
+        with pytest.raises(release.InstagramPublishBlocked, match="slide 1.*HTTP 403"):
+            release.verify_public_images(receipt, urls)
+        assert get.call_count == 1
+        pause.assert_not_called()
+
+
+def test_public_media_retry_stays_bounded_and_never_retries_bad_bytes(monkeypatch):
+    from urllib.error import HTTPError
+    from unittest.mock import MagicMock
+    urls = ["https://raw.githubusercontent.com/example/repo/sha/slide.jpg"]
+    receipt = {"media": [{"bytes": 5, "sha256": "0" * 64}]}
+    monkeypatch.setattr(release, "validate_public_urls", lambda _: None)
+    pause = MagicMock()
+    monkeypatch.setattr(release.time, "sleep", pause)
+    get = MagicMock(side_effect=HTTPError(urls[0], 404, "", {}, None))
+    monkeypatch.setattr(release, "urlopen", get)
+    with pytest.raises(release.InstagramPublishBlocked, match="slide 1.*HTTP 404"):
+        release.verify_public_images(receipt, urls)
+    assert get.call_count == 4
+    assert [call.args[0] for call in pause.call_args_list] == [2, 4, 8]
+    pause.reset_mock()
+    response = MagicMock(status=200, headers={"Content-Type": "image/jpeg"})
+    response.read.return_value = b"\xff\xd8\xffxx"
+    response.__enter__.return_value = response
+    get.reset_mock(side_effect=True)
+    get.return_value = response
+    with pytest.raises(release.InstagramPublishBlocked, match="JPEG 1 differs"):
+        release.verify_public_images(receipt, urls)
+    assert get.call_count == 1
+    pause.assert_not_called()
