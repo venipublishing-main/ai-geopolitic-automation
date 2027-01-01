@@ -4,7 +4,8 @@
   "episode": "Ep194",
   "instagram-reel_claimed_utc": "2027-01-01T02:51:11.301631+00:00",
   "instagram-reel_dispatched_utc": "2027-01-01T02:51:13.666203+00:00",
-  "phase": "THREADS_VIDEO_CLAIMED_BEFORE_DISPATCH",
+  "phase": "THREADS_VIDEO_DISPATCHED",
   "schema": "ai-geopolitic.publisher.automatic-video-day.v1",
-  "threads-video_claimed_utc": "2027-01-01T02:54:15.343263+00:00"
+  "threads-video_claimed_utc": "2027-01-01T02:54:15.343263+00:00",
+  "threads-video_dispatched_utc": "2027-01-01T02:54:17.629095+00:00"
 }
