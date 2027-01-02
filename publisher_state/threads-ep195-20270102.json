@@ -1,13 +1,19 @@
 {
+  "ai_disclosure_submitted_to_meta": true,
   "caption_sha256": "6da0e8bcf138251e67b69d5d44010c5d719074b5cb158d0fae94a52d23b60495",
+  "caption_verification": "META_ONE_TOPIC_HASH_REMOVED",
   "carousel_items": 10,
+  "carousel_items_verified": 10,
   "claimed_utc": "2027-01-02T02:46:55.027487+00:00",
   "date_sast": "2027-01-02",
   "episode": "Ep195",
   "github_run_id": "53237617901",
   "public_media_commit": "145ab5a572eabcf3e12764988c422d9a0303cf80",
+  "published_utc": "2027-01-02T02:48:02.800711+00:00",
   "schema": "ai-geopolitic.threads.publication-receipt.v1",
-  "status": "CLAIMED_NO_AUTOMATIC_RETRY",
+  "status": "PUBLISHED_VERIFIED",
   "threads_account": "ai_geopolitic",
+  "threads_media_id": "17983897068168388",
+  "threads_permalink": "https://www.threads.com/@ai_geopolitic/post/DhrVui-G-My",
   "threads_user_id": "40667622232822942"
 }
