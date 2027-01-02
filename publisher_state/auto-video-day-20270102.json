@@ -4,7 +4,8 @@
   "episode": "Ep195",
   "instagram-reel_claimed_utc": "2027-01-02T02:48:19.624767+00:00",
   "instagram-reel_dispatched_utc": "2027-01-02T02:48:21.853211+00:00",
-  "phase": "THREADS_VIDEO_DISPATCHED",
+  "instagram-story_claimed_utc": "2027-01-02T02:53:37.276343+00:00",
+  "phase": "INSTAGRAM_STORY_CLAIMED_BEFORE_DISPATCH",
   "schema": "ai-geopolitic.publisher.automatic-video-day.v1",
   "threads-video_claimed_utc": "2027-01-02T02:51:25.061637+00:00",
   "threads-video_dispatched_utc": "2027-01-02T02:51:26.962199+00:00"
